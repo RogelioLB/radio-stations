@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+*.log
+
+# Archivos de música (solo mantener la estructura de carpetas)
+music/**/*.mp3
+music/**/*.flac
+music/**/*.wav
+music/**/*.ogg
+music/**/*.m4a

@@ -1,0 +1,38 @@
+services:
+  radio-server:
+    build:
+      context: ./server
+    ports:
+      - "8080:8080"
+    volumes:
+      - music_data:/app/music
+    environment:
+      MUSIC_DIR: /app/music
+      PORT: "8080"
+    restart: unless-stopped
+
+  radio-frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4321:4321"
+    environment:
+      PUBLIC_API_URL: http://localhost:8080
+    depends_on:
+      - radio-server
+    restart: unless-stopped
+
+  metube:
+    image: ghcr.io/alexta69/metube
+    ports:
+      - "8081:8081"
+    volumes:
+      - music_data:/downloads
+    environment:
+      CUSTOM_DIRS: "true"
+      CREATE_CUSTOM_DIRS: "true"
+      YTDL_OPTIONS: '{"format":"bestaudio/best","postprocessors":[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"192"}],"outtmpl":"%(title)s.%(ext)s"}'
+    restart: unless-stopped
+
+volumes:
+  music_data:
