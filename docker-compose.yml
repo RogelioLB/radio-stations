@@ -31,7 +31,6 @@ services:
     environment:
       CUSTOM_DIRS: "true"
       CREATE_CUSTOM_DIRS: "true"
-      YTDL_OPTIONS: '{"format":"bestaudio/best","postprocessors":[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"192"}],"outtmpl":"%(title)s.%(ext)s"}'
     restart: unless-stopped
 
 volumes:
